@@ -1,209 +1,211 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Dracula (https://github.com/dracula/dracula-theme) */
-  --color-bg: #282a36;
-  --color-surface: rgba(255, 255, 255, 0.04);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-purple: #bd93f9;
-  --color-pink: #ff79c6;
-  --color-cyan: #8be9fd;
-  --color-green: #50fa7b;
-}
-
 @layer base {
-  * {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
+  /* Dark is the default; light is set with <html data-theme="light"> (see ThemeToggle). */
+  :root {
+    color-scheme: dark;
+    --ink: 40 42 54;
+    --raised: 47 50 65;
+    --accent: 189 147 249;
+    --text-1: 248 250 252;
+    --text-2: 241 245 249;
+    --text-3: 226 232 240;
+    --text-4: 203 213 225;
+    --text-5: 148 163 184;
+    --line: rgba(248, 248, 242, 0.1);
+    --hover: rgba(255, 255, 255, 0.05);
+    --code: rgba(0, 0, 0, 0.3);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --ink: 255 255 255;
+    --raised: 247 248 251;
+    --accent: 109 40 217;
+    --text-1: 15 23 42;
+    --text-2: 30 41 59;
+    --text-3: 51 65 85;
+    --text-4: 71 85 105;
+    --text-5: 100 116 139;
+    --line: rgba(15, 23, 42, 0.12);
+    --hover: rgba(15, 23, 42, 0.05);
+    --code: rgba(15, 23, 42, 0.06);
   }
 
   html {
     scroll-behavior: smooth;
   }
 
+  /*
+    Large monitors: scale the whole interface up a step instead of leaving a small column in a big
+    window. Sizes are in rem, so text, spacing and the content width all grow together.
+  */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 2400px) {
+    html {
+      font-size: 125%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Don't scroll the page behind an open popup. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
-    background-color: var(--color-bg);
-    color: #f8f8f2;
-    font-family: 'Fira Code', monospace;
-    font-feature-settings: 'liga' 1, 'calt' 1;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-ink text-slate-200 font-sans antialiased;
   }
 
   ::selection {
-    background: rgba(189, 147, 249, 0.3);
-    color: #fff;
+    background: rgb(var(--accent) / 0.3);
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #282a36;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(189, 147, 249, 0.4);
-    border-radius: 3px;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-6;
   }
 
-  .text-gradient-green {
-    @apply bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent;
+  .card {
+    @apply rounded-xl border border-line bg-raised;
   }
 
-  .glass {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .link {
+    @apply text-accent underline-offset-4 hover:underline;
   }
 
-  .glass-hover {
-    @apply glass transition-all duration-300 hover:bg-white/[0.07] hover:border-white/[0.14];
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-medium text-slate-100 transition-colors hover:bg-hover;
   }
 
-  .glow-indigo {
-    box-shadow: 0 0 40px rgba(189, 147, 249, 0.15);
+  .btn-primary {
+    @apply border-transparent bg-accent text-ink hover:bg-accent/90;
   }
 
-  .glow-purple {
-    box-shadow: 0 0 40px rgba(255, 121, 198, 0.15);
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-wider text-slate-400;
   }
 
-  .glow-cyan {
-    box-shadow: 0 0 40px rgba(139, 233, 253, 0.15);
-  }
-
-  .section-container {
-    @apply max-w-7xl mx-auto px-6;
-  }
-
-  .section-padding {
-    @apply py-24 md:py-32;
+  /* Theme toggle: show the icon of the theme you would switch to. */
+  :root[data-theme='light'] .icon-sun,
+  :root:not([data-theme='light']) .icon-moon {
+    display: none;
   }
 }
 
-/* Animated gradient background */
-.gradient-bg {
-  background: radial-gradient(
-      ellipse 80% 60% at 50% -20%,
-      rgba(189, 147, 249, 0.18) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 60% 40% at 80% 80%,
-      rgba(255, 121, 198, 0.1) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 20% 100%,
-      rgba(139, 233, 253, 0.08) 0%,
-      transparent 50%
-    );
+/* Markdown content (blog posts) */
+.prose-wx {
+  @apply text-[1.0625rem] leading-8 text-slate-300;
+  /* A long URL or word wraps instead of widening the page. */
+  overflow-wrap: break-word;
 }
-
-/* Grid pattern overlay */
-.grid-overlay {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(189 147 249 / 0.06)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
+.prose-wx > * + * {
+  @apply mt-5;
 }
-
-/* Glowing border gradient */
-.border-gradient {
-  position: relative;
+.prose-wx h2 {
+  @apply mt-10 scroll-mt-24 text-2xl font-semibold text-slate-50;
 }
-
-.border-gradient::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(189, 147, 249, 0.5),
-    rgba(255, 121, 198, 0.5),
-    rgba(139, 233, 253, 0.5)
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
+.prose-wx h3 {
+  @apply mt-8 scroll-mt-24 text-xl font-semibold text-slate-50;
 }
-
-/* Terminal/code style */
-.terminal {
-  font-family: 'Fira Code', monospace;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(189, 147, 249, 0.2);
-  border-radius: 12px;
+.prose-wx a {
+  @apply text-accent underline underline-offset-4;
 }
-
-/* Animated dot indicator */
-@keyframes ping-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.5); }
+.prose-wx strong {
+  @apply font-semibold text-slate-100;
 }
-
-.dot-active {
-  animation: ping-dot 1.5s ease-in-out infinite;
+.prose-wx ul {
+  @apply list-disc space-y-1.5 pl-6;
 }
-
-/* Neon text glow */
-.neon-indigo {
-  text-shadow: 0 0 20px rgba(189, 147, 249, 0.5), 0 0 40px rgba(189, 147, 249, 0.3);
+.prose-wx ol {
+  @apply list-decimal space-y-1.5 pl-6;
 }
-
-.neon-cyan {
-  text-shadow: 0 0 20px rgba(139, 233, 253, 0.5), 0 0 40px rgba(139, 233, 253, 0.3);
+.prose-wx blockquote {
+  @apply border-l-2 border-accent/60 pl-4 text-slate-400;
 }
-
-/* Path drawing animation */
-@keyframes draw-path {
-  from { stroke-dashoffset: 1000; }
-  to { stroke-dashoffset: 0; }
+/* Callouts: > [!NOTE] / TIP / IMPORTANT / WARNING / CAUTION (see src/lib/markdown.ts). */
+.prose-wx .callout {
+  @apply rounded-lg px-4 py-3;
+  border: 1px solid rgb(var(--callout) / 0.35);
+  border-left: 4px solid rgb(var(--callout));
+  background: rgb(var(--callout) / 0.08);
 }
-
-.path-animate {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: draw-path 2s ease forwards;
+.prose-wx .callout > * + * {
+  @apply mt-2;
 }
-
-/* Shimmer effect */
-@keyframes shimmer {
-  from { background-position: -200% center; }
-  to { background-position: 200% center; }
+.prose-wx .callout-title {
+  @apply flex items-center gap-2 text-sm font-semibold;
+  color: rgb(var(--callout));
 }
-
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 100%
-  );
-  background-size: 200% auto;
-  animation: shimmer 3s linear infinite;
+.prose-wx .callout-title svg {
+  @apply h-4 w-4 shrink-0;
 }
-
-/* Light "paper" frame for embedded diagrams (Excalidraw-style assets have a
-   white background — this keeps them readable against the dark theme). */
-.diagram-frame {
-  background: #f8f8f2;
-  border-radius: 16px;
-  border: 1px solid rgba(139, 233, 253, 0.25);
-  box-shadow: 0 0 60px rgba(189, 147, 249, 0.12);
+.prose-wx .callout-note {
+  --callout: 96 165 250;
+}
+.prose-wx .callout-tip {
+  --callout: 74 222 128;
+}
+.prose-wx .callout-important {
+  --callout: 192 132 252;
+}
+.prose-wx .callout-warning {
+  --callout: 251 191 36;
+}
+.prose-wx .callout-caution {
+  --callout: 248 113 113;
+}
+/* Light theme: darker shades, so the title keeps enough contrast on a pale background. */
+:root[data-theme='light'] .prose-wx .callout-note {
+  --callout: 29 78 216;
+}
+:root[data-theme='light'] .prose-wx .callout-tip {
+  --callout: 21 128 61;
+}
+:root[data-theme='light'] .prose-wx .callout-important {
+  --callout: 126 34 206;
+}
+:root[data-theme='light'] .prose-wx .callout-warning {
+  --callout: 180 83 9;
+}
+:root[data-theme='light'] .prose-wx .callout-caution {
+  --callout: 185 28 28;
+}
+.prose-wx code {
+  @apply rounded bg-code px-1.5 py-0.5 font-mono text-[0.9em] text-slate-100;
+}
+.prose-wx pre {
+  @apply overflow-x-auto rounded-lg border border-line bg-code p-4 text-sm leading-6;
+}
+.prose-wx pre code {
+  @apply bg-transparent p-0;
+}
+.prose-wx img {
+  @apply rounded-lg border border-line;
+}
+.prose-wx hr {
+  @apply border-line;
+}
+.prose-wx table {
+  @apply w-full text-left text-base;
+}
+.prose-wx th,
+.prose-wx td {
+  @apply border-b border-line px-3 py-2;
 }

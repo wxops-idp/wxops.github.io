@@ -1,0 +1,25 @@
+name: "💬 Question or feedback"
+description: Ask something, or tell us what you think
+title: "[Feedback]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions and open conversations are usually best in
+        [GitHub Discussions](https://github.com/orgs/wxops-idp/discussions).
+        Use this form if you would rather have it tracked as an issue.
+
+  - type: textarea
+    id: message
+    attributes:
+      label: What is on your mind?
+      description: A question, something that worked well, or something that was confusing.
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where did you notice it?
+      description: A page, a project, or "in general". (optional)

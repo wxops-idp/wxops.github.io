@@ -41,7 +41,6 @@ jobs:
       - name: Build the environment variables
         run: |
           echo "NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}" > .env
-          echo "NEXT_PUBLIC_FORMSPREE_ID=${{ vars.NEXT_PUBLIC_FORMSPREE_ID }}" >> .env
 
       - name: Build (Next.js static export)
         run: npm run build

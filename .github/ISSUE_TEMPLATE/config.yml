@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🗣️ Ask in Discussions
+    url: https://github.com/orgs/wxops-idp/discussions
+    about: Questions, ideas and chat with the community.
+  - name: 🧩 Issue with a specific project
+    url: https://github.com/wxops-idp
+    about: Bugs and features for a project belong in that project's own repository.
+  - name: 🤝 How to contribute
+    url: https://github.com/wxops-idp/wxops.github.io/blob/main/CONTRIBUTING.md
+    about: Ways to take part, from a typo fix to adding a project.

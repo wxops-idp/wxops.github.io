@@ -1,23 +1,19 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
+import { site, THEME_KEY } from '@/data/site'
+import { I18nProvider } from '@/i18n/I18nProvider'
 import './globals.css'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+const themeScript = `try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}`
+
+const title = `${site.name} — ${site.tagline}`
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'W\'xOps IDP — Internal Developer Portal',
-  description:
-    'MVP live: one identity, one catalog, one golden path. Open source, self-hosted, and actively shipping.',
-  keywords: [
-    'Internal Developer Portal',
-    'Platform Engineering',
-    'Golden Path',
-    'DevOps',
-    'Kubernetes',
-    'IDP',
-    'Developer Experience',
-  ],
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s · ${site.name}` },
+  description: site.description,
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -25,46 +21,44 @@ export const metadata: Metadata = {
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
     ],
-    apple: [
-      { url: '/favicon-128x128.png', sizes: '128x128', type: 'image/png' },
-    ],
+    apple: [{ url: '/favicon-128x128.png', sizes: '128x128', type: 'image/png' }],
   },
   openGraph: {
-    title: "W'xOps IDP — Internal Developer Portal",
-    description:
-      'MVP live: one identity, one catalog, one golden path. Open source, self-hosted, and actively shipping.',
+    title,
+    description: site.description,
     type: 'website',
-    url: siteUrl,
-    siteName: "W'xOps IDP",
-    images: [
-      {
-        url: '/thumbnail.png',
-        width: 1200,
-        height: 630,
-        alt: "W'xOps IDP — Internal Developer Portal",
-      },
-    ],
+    url: site.url,
+    siteName: site.name,
+    images: [{ url: '/thumbnail.png', width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "W'xOps IDP — Internal Developer Portal",
-    description:
-      'MVP live: one identity, one catalog, one golden path. Open source, self-hosted, and actively shipping.',
+    title,
+    description: site.description,
     images: ['/thumbnail.png'],
   },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    // suppressHydrationWarning: the script below sets data-theme before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <Script strategy="afterInteractive" src="https://analytics.xeusnguyen.xyz/script.js" data-website-id="6c2142a0-ff3f-4c50-82d3-9936b776de74" />
+        {/* Apply the saved (or OS) theme before first paint so there is no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Script
+          strategy="afterInteractive"
+          src="https://analytics.xeusnguyen.xyz/script.js"
+          data-website-id="6c2142a0-ff3f-4c50-82d3-9936b776de74"
+        />
       </head>
-      <body className="bg-[#282a36] text-slate-100 antialiased">{children}</body>
+      <body>
+        <I18nProvider>
+          <Header />
+          {children}
+          <Footer />
+        </I18nProvider>
+      </body>
     </html>
   )
 }
