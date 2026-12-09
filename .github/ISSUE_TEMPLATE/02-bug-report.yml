@@ -1,0 +1,41 @@
+name: "🐞 Bug on this website"
+description: Something on the website is broken or looks wrong
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is for problems with the **website**. For a bug in a project (like PerAuth),
+        please open the issue in that project's own repository
+        (see the [organization](https://github.com/wxops-idp)).
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: The address, or a short description.
+      placeholder: https://…/blog/
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      description: Optional, but it helps for layout problems.
+      placeholder: Safari on iPhone, Chrome on a laptop…
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: Steps to reproduce, or a screenshot. (optional)

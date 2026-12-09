@@ -1,0 +1,50 @@
+name: "💡 Idea or feature"
+description: Suggest something for the community, the website or a project
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Keep it short, a few lines is plenty.
+
+        **About one specific project?** Please open it in that project's own repository
+        (see the [organization](https://github.com/wxops-idp)). This repository is for the
+        website, the landscape and the community as a whole.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - The website
+        - The landscape (a new layer, or how projects are shown)
+        - A new project that belongs in the landscape
+        - The community (events, docs, how we work)
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like to see?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it help?
+      description: What problem does it solve, or what do you do today instead? (optional)
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Before you send
+      options:
+        - label: I looked through the existing issues and did not find this one
+          required: true
+        - label: I would like to help build it
+          required: false

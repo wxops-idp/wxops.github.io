@@ -1,105 +1,40 @@
-'use client'
-
-import { Github, Mail, Heart } from 'lucide-react'
-import Image from 'next/image'
-
-const footerLinks = {
-  Platform: [
-    { label: 'Golden Path', href: '#golden-path' },
-    { label: 'Service Catalog', href: '#features' },
-    { label: 'Identity & Access', href: '#features' },
-    { label: 'CI/CD Pipelines', href: '#features' },
-    { label: 'Talk to the Maintainer', href: '/demo' },
-    { label: 'Docs', href: 'https://docs.wxops.cloud', external: true },
-  ],
-  Project: [
-    { label: 'Release Notes', href: 'https://docs.wxops.cloud/release-notes', external: true },
-    { label: 'Why I Built This', href: 'https://docs.wxops.cloud/blog/why-wxops', external: true },
-  ],
-  'Open Source': [
-    { label: 'Kubernetes', href: 'https://kubernetes.io', external: true },
-    { label: 'Crossplane', href: 'https://www.crossplane.io', external: true },
-    { label: 'ArgoCD', href: 'https://argoproj.github.io/argo-cd', external: true },
-  ],
-}
+import { VietnamFlag } from '@/components/VietnamFlag'
+import { site } from '@/data/site'
+import { T } from '@/i18n/I18nProvider'
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-[#282a36]">
-      <div className="section-container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
-              <Image src="/favicon-32x32.png" alt="W'xOps logo" width={32} height={32} className="w-full h-full object-contain" />
-              </div>
-              <span className="font-bold text-gradient">W&apos;xOps IDP</span>
-            </div>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              Platform Engineering with the Golden Path. One portal for every
-              developer, every team, every service.
-            </p>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://github.com/wxops"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 text-slate-500 hover:text-white rounded-lg hover:bg-white/[0.06] transition-all"
-                aria-label="GitHub"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href="mailto:contact@wxops.cloud"
-                className="p-2 text-slate-500 hover:text-white rounded-lg hover:bg-white/[0.06] transition-all"
-                aria-label="Email"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([section, links]) => (
-            <div key={section}>
-              <h3 className="text-sm font-semibold text-white mb-4">{section}</h3>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={'external' in link && link.external ? '_blank' : undefined}
-                      rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}
-                      className="text-sm text-slate-500 hover:text-slate-200 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} <span className="font-bold">W&apos;xOps. Open source under Apache-2.0 License.</span>
+    <footer className="mt-24 border-t border-line">
+      <div className="container-page flex flex-col gap-3 py-8 text-sm text-slate-400 sm:flex-row sm:items-start sm:justify-between">
+        <div className="max-w-xl space-y-2">
+          <p>
+            © {new Date().getFullYear()} W&apos;xOps IDP. <T k="footer.license" /> {site.license}.
           </p>
-          <p className="text-sm text-slate-400 flex items-center gap-1.5">
-            Built with <Heart className="w-3.5 h-3.5 text-rose-500" /> by{' '}
-            <a
-              href="https://docs.wxops.cloud/blog/authors/xeus"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-slate-200 transition-colors underline underline-offset-2"
-            >
-              Xeus Nguyen
-            </a>
-            , from Vietnam 🇻🇳
+          <p className="flex items-center gap-2">
+            <VietnamFlag className="h-3.5 w-[21px]" />
+            <T k="footer.vietnam" />
+          </p>
+          <p className="text-xs leading-5">
+            <T k="footer.disclaimer" />
           </p>
         </div>
+        {/* Padded so each link is easy to tap; the negative margin keeps the text aligned. */}
+        <p className="-mx-2 flex flex-wrap sm:mx-0">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="px-2 py-2.5 hover:text-slate-200">
+            GitHub
+          </a>
+          <a
+            href={site.discussions}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2 py-2.5 hover:text-slate-200"
+          >
+            <T k="footer.discussions" />
+          </a>
+          <a href={site.issues} target="_blank" rel="noopener noreferrer" className="px-2 py-2.5 hover:text-slate-200">
+            <T k="footer.issues" />
+          </a>
+        </p>
       </div>
     </footer>
   )
