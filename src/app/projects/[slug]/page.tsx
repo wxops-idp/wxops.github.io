@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { asset } from '@/data/site'
+import { ProjectBadges } from '@/components/ProjectBadges'
 import { T } from '@/i18n/I18nProvider'
 import { getProject, getProjects } from '@/lib/projects'
 
@@ -36,9 +37,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <h1 className="text-3xl font-semibold text-slate-50 sm:text-4xl">{project.name}</h1>
           <p className="mt-1 text-sm text-slate-400">
             {project.status}
-            {project.version ? ` · ${project.version}` : ''}
           </p>
           <p className="mt-3 max-w-2xl text-lg text-slate-300">{project.tagline}</p>
+          <ProjectBadges project={project} className="mt-4" />
         </div>
       </header>
 

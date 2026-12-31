@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { LayoutGrid, LayoutList, X } from 'lucide-react'
 import type { Layer } from '@/data/layers'
 import type { ProjectMeta } from '@/lib/projects'
+import { ProjectBadges } from '@/components/ProjectBadges'
 import { ProjectCard } from '@/components/ProjectCard'
 import { useI18n } from '@/i18n/I18nProvider'
 import type { MessageKey } from '@/i18n/messages'
@@ -152,7 +153,6 @@ function ProjectDialog({ project, onClose }: { project: ProjectMeta | null; onCl
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-400">
                   {project.status}
-                  {project.version ? ` · ${project.version}` : ''}
                 </p>
               </div>
             </div>
@@ -166,7 +166,9 @@ function ProjectDialog({ project, onClose }: { project: ProjectMeta | null; onCl
             </button>
           </div>
 
-          <p className="mt-5 text-slate-100">{project.tagline}</p>
+          <ProjectBadges project={project} className="mt-5" />
+
+          <p className="mt-4 text-slate-100">{project.tagline}</p>
 
           <h3 className="mt-6 text-sm font-medium text-slate-100">{t('project.features')}</h3>
           <ul className="mt-3 space-y-3">
