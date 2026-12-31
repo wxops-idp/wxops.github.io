@@ -9,7 +9,7 @@ import { readMarkdown, renderMarkdown, requireKeys } from '@/lib/markdown'
 //   name: PerAuth
 //   layer: security            # agentic | networking | security (see src/data/layers.ts)
 //   status: Alpha              # Alpha | Beta | Stable
-//   version: v0.1.0            # optional
+//   badges: [release, ci]      # optional; default: release, ci, e2e, coverage ([] for none)
 //   tagline: One sentence shown on the card and in the popup.
 //   docs: https://example.com/docs
 //   repo: https://github.com/org/repo
@@ -34,13 +34,14 @@ const contentDir = path.join(process.cwd(), 'content', 'projects')
 const publicDir = path.join(process.cwd(), 'public', 'projects')
 
 const statuses = ['Alpha', 'Beta', 'Stable'] as const
+const badgeKinds = ['release', 'ci', 'e2e', 'coverage'] as const
 
 export type ProjectMeta = {
   slug: string
   name: string
   layer: string
   status: (typeof statuses)[number]
-  version?: string
+  badges: (typeof badgeKinds)[number][]
   tagline: string
   icon: string
   features: { title: string; text: string }[]
@@ -85,6 +86,11 @@ function parse(file: string): { meta: ProjectMeta; body: string } {
     throw new Error(`${label}: "features" must be a list of { title, text }`)
   }
 
+  const badges = data.badges ?? [...badgeKinds]
+  if (!Array.isArray(badges) || badges.some((b) => !badgeKinds.includes(b))) {
+    throw new Error(`${label}: "badges" must be a list of ${badgeKinds.join(', ')}`)
+  }
+
   const icon = findAsset(slug, 'icon', imageExts)
   if (!icon) throw new Error(`${label}: add an icon at public/projects/${slug}/icon.png`)
 
@@ -99,7 +105,7 @@ function parse(file: string): { meta: ProjectMeta; body: string } {
       name,
       layer: String(data.layer),
       status: data.status as ProjectMeta['status'],
-      version: data.version ? String(data.version) : undefined,
+      badges,
       tagline: String(data.tagline),
       icon,
       features: data.features.map((f: { title: unknown; text: unknown }) => ({

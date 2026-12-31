@@ -2,7 +2,6 @@
 name: PerAuth
 layer: security
 status: Alpha
-version: v0.1.0
 tagline: Your Git organisation decides who logs in and what they may do in Kubernetes.
 docs: https://wxops-idp.github.io/PerAuth
 repo: https://github.com/wxops-idp/PerAuth

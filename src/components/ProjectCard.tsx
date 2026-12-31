@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProjectBadges } from '@/components/ProjectBadges'
 import { useI18n } from '@/i18n/I18nProvider'
 import type { ProjectMeta } from '@/lib/projects'
 
@@ -21,10 +22,11 @@ export function ProjectCard({ project }: { project: ProjectMeta }) {
           </h3>
           <p className="mt-0.5 text-xs text-slate-400">
             {project.status}
-            {project.version ? ` · ${project.version}` : ''}
           </p>
         </div>
       </div>
+
+      <ProjectBadges project={project} className="mt-3" />
 
       <p className="mt-3 text-sm leading-5 text-slate-300">{project.tagline}</p>
 

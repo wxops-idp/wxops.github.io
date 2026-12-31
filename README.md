@@ -41,6 +41,20 @@ A typo in the front matter (unknown layer, missing field, missing icon) fails th
 
 Both formats work. A `.gif` is the easiest to make (any screen recorder) and shows as a looping picture. An `.mp4` has a play button and sound controls, and is much smaller: a 70-second GIF is several megabytes, the same video is well under one. Convert a gif with `ffmpeg -i demo.gif -movflags faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" demo.mp4`. If both files exist, the `.mp4` is used. `.webm` works too.
 
+## Project badges
+
+**By default, every project shows all four badges: `[release, ci, e2e, coverage]`.** You do not need to add anything to the markdown for this.
+
+Add `badges:` to a project's front matter only to show fewer. The list replaces the default, it does not add to it:
+
+| In the front matter | What shows |
+|---|---|
+| no `badges:` line | all four |
+| `badges: [release, ci]` | release and CI only |
+| `badges: []` | none |
+
+The badges are built from the `repo:` line, loaded from shields.io by the visitor's browser, and need no rebuild. They expect `ci.yaml` and `e2e.yaml` workflows on `main`, and `badges/coverage.json` on the project's GitHub Pages site.
+
 ## Write a blog post
 
 Add a markdown file to [`content/blog/`](content/blog/). The file name is the URL. Use `##` and `###` headings: a post with two or more gets an "On this page" panel automatically. It follows the reader (current section, reading progress) and can be closed and reopened.
